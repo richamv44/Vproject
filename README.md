@@ -1,5 +1,5 @@
 VProfile - Multi-Tier Enterprise Web Application
-📌 Project Overview
+Project Overview
 
 VProfile is a production-style multi-tier Java web application designed to demonstrate modern enterprise application deployment using a distributed architecture. The project showcases how multiple infrastructure components work together to deliver a scalable, highly available, and performant web application.
 
