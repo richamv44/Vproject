@@ -1,17 +1,49 @@
-VProfile - Multi-Tier Enterprise Web Application
-Project Overview
+🚀 VProfile Infrastructure Automation & Application Deployment
 
-VProfile is a production-style multi-tier Java web application designed to demonstrate modern enterprise application deployment using a distributed architecture. The project showcases how multiple infrastructure components work together to deliver a scalable, highly available, and performant web application.
+This project demonstrates how to provision and deploy a complete multi-tier enterprise application environment using Infrastructure as Code (IaC) principles with Vagrant and automated provisioning scripts.
 
-The application follows a classic three-tier architecture consisting of:
+From a DevOps perspective, the objective is not just to deploy an application but to automate the entire infrastructure lifecycle including server provisioning, middleware installation, application deployment, service configuration, and environment setup.
 
-Presentation Layer (Nginx)
-Application Layer (Apache Tomcat)
-Data Layer (MySQL)
-Caching Layer (Memcached)
-Messaging Layer (RabbitMQ)
+The environment consists of multiple Virtual Machines provisioned automatically using Vagrant, where each VM is responsible for a specific infrastructure component such as NGINX, Apache Tomcat, MySQL, RabbitMQ, and Memcached.
 
-This project is provisioned and automated using shell scripts and Vagrant, making it suitable for DevOps, Cloud, Linux Administration, and Java Application Deployment learning.\
+🎯 Project Goal
+
+Build a production-like environment where infrastructure provisioning and application deployment are fully automated.
+
+Instead of manually installing software on servers, the entire stack can be created with a single command:
+
+vagrant up
+
+This approach follows Infrastructure as Code practices and ensures consistency, repeatability, and faster environment creation.
+
+🏗️ What This Project Demonstrates
+
+Infrastructure as Code (IaC)
+Automated VM provisioning using Vagrant
+Reproducible environments
+Consistent infrastructure setup
+
+Configuration Management
+Automated installation of middleware components
+Service configuration using Shell Scripts
+Infrastructure bootstrapping
+
+Application Deployment
+Automated Java application build
+WAR deployment to Tomcat
+Service startup and validation
+
+DevOps Automation
+Zero manual server configuration
+Automated dependency installation
+Automated environment provisioning
+
+Production Concepts
+Reverse Proxy Architecture
+Load Balancing
+Distributed Caching
+Message Queues
+Database Integration
 
 ## Architecture
 
@@ -45,112 +77,39 @@ Users
       +---------+
       |  MySQL  |
       +---------+
-```
 
-### Components
+🚀 Automated Deployment Workflow
 
-#### NGINX
-- Load Balancer
-- Reverse Proxy
-- SSL Termination
-- Traffic Routing
+Step 1 - Infrastructure Provisioning
+Vagrant creates the required virtual machines and networking configuration automatically.
 
-#### Apache Tomcat
-- Hosts the Java application
-- Processes business requests
-- Integrates with backend services
+Step 2 - Service Installation
+Provisioning scripts install:
+NGINX
+Apache Tomcat
+Java
+Maven
+MySQL
+RabbitMQ
+Memcached
 
-#### RabbitMQ
-- Asynchronous message processing
-- Event-driven communication
-- Reliable message delivery
+Step 3 - Application Build
+The Tomcat provisioning process:
+Installs Java
+Installs Maven
+Clones application source code
+Builds application using Maven
+Generates WAR artifact
+Deploys WAR into Tomcat server
+Tomcat provisioning includes automated Maven build and WAR deployment.
 
-#### Memcached
-- Distributed in-memory cache
-- Faster application response
-- Reduced database load
+Step 4 - Service Configuration
+Infrastructure services are configured automatically:
+NGINX Reverse Proxy
+RabbitMQ Users & Permissions
+MySQL Database Setup
+Memcached Configuration
 
-#### MySQL
-- Persistent data storage
-- Transaction management
-- Application data repository
+Step 5 - Application Startup
+All services are started and enabled automatically.
 
-🚀 Technology Stack
-Component	Technology
-Frontend Access	Nginx
-Application Server	Apache Tomcat 10
-Backend Language	Java
-Build Tool	Maven
-Database	MySQL / MariaDB
-Cache	Memcached
-Message Queue	RabbitMQ
-Provisioning	Shell Scripts
-Virtualization	Vagrant
-OS	CentOS / Rocky Linux / Ubuntu
-📂 Project Structure
-vprofile-project/
-│
-├── Vagrantfile
-├── application.properties
-│
-├── provisioning/
-│   ├── nginx.sh
-│   ├── tomcat.sh
-│   ├── mysql.sh
-│   ├── memcache.sh
-│   ├── rabbitmq.sh
-│   └── backend.sh
-│
-├── src/
-│   ├── main/
-│   └── test/
-│
-└── README.md
-⚙️ Infrastructure Components
-1. Nginx Reverse Proxy
-
-Nginx acts as the frontend entry point and forwards client requests to the Tomcat application server through an upstream configuration.
-
-Responsibilities
-
-Reverse Proxy
-Load Distribution
-SSL Termination (can be enabled)
-Static Content Delivery
-2. Apache Tomcat
-
-Tomcat hosts and runs the Java web application. The deployment script installs Java 17, Tomcat 10, Maven, builds the application WAR, and deploys it automatically.
-Responsibilities
-
-Execute Java Application
-Process Business Logic
-Handle User Requests
-Connect with Backend Services
-3. MySQL Database
-
-The application stores persistent business data in MySQL/MariaDB. The provisioning script creates the database, users, and imports initial data.
-
-Responsibilities
-
-Data Persistence
-Transaction Management
-User Information Storage
-4. Memcached
-
-Memcached provides in-memory caching to reduce database calls and improve application response times. Configuration includes active and standby cache hosts.
-
-Benefits
-
-Faster Response Time
-Reduced Database Load
-Improved Scalability
-5. RabbitMQ
-
-RabbitMQ enables asynchronous communication between application components. The application is configured to connect to a RabbitMQ broker running on port 5672.
-
-Use Cases
-
-Background Processing
-Event-Driven Communication
-Decoupled Services
-Message Reliability
